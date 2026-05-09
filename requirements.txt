@@ -1,0 +1,28 @@
+# Chrome Tab Recorder – Python dependencies
+# Install with: pip install -r requirements.txt
+
+# ── Core (all platforms) ──────────────────────────────────────────────────
+mss>=9.0.1               # OS screen capture (XSHM on Linux, CGDisplay on macOS, DXGI on Windows)
+opencv-python>=4.9.0     # Video encoding (VideoWriter → H.264 via ffmpeg)
+numpy>=1.26.0            # Frame buffer
+sounddevice>=0.4.6       # Cross-platform audio I/O (PortAudio)
+soundfile>=0.12.1        # WAV writer
+
+# ── macOS ─────────────────────────────────────────────────────────────────
+# Quartz bindings give pixel-accurate window geometry via CGWindowListCopyWindowInfo
+# Without this, the script falls back to AppleScript bounds (still works, less precise)
+pyobjc-framework-Quartz>=10.3.1 ; sys_platform == "darwin"
+
+# ── Windows ───────────────────────────────────────────────────────────────
+pygetwindow>=0.0.9 ; sys_platform == "win32"
+
+
+# ── Linux ─────────────────────────────────────────────────────────────────
+# No pip package needed – install xdotool via apt:
+#   sudo apt install xdotool ffmpeg
+
+# ── System requirement (all platforms) ───────────────────────────────────
+# ffmpeg must be on PATH for audio+video muxing:
+#   macOS:   brew install ffmpeg
+#   Linux:   sudo apt install ffmpeg
+#   Windows: https://ffmpeg.org/download.html
